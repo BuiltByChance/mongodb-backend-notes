@@ -1,0 +1,11 @@
+name: mongo-backend-review
+services:
+  mongo:
+    image: mongo:8.0.38
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - review-data:/data/db
+volumes:
+  review-data:

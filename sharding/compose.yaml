@@ -1,0 +1,36 @@
+name: mongodb-review-sharding
+services:
+  config:
+    image: mongo:8.0.38
+    command: ["mongod", "--configsvr", "--replSet", "cfg", "--port", "27118", "--bind_ip_all", "--dbpath", "/data/configdb"]
+    ports:
+      - "127.0.0.1:27118:27118"
+    volumes:
+      - config-data:/data/configdb
+  shard-a:
+    image: mongo:8.0.38
+    command: ["mongod", "--shardsvr", "--replSet", "shardA", "--port", "27119", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27119:27119"
+    volumes:
+      - shard-a-data:/data/db
+  shard-b:
+    image: mongo:8.0.38
+    command: ["mongod", "--shardsvr", "--replSet", "shardB", "--port", "27120", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27120:27120"
+    volumes:
+      - shard-b-data:/data/db
+  router:
+    image: mongo:8.0.38
+    command: ["mongos", "--configdb", "cfg/config:27118", "--port", "27117", "--bind_ip_all"]
+    depends_on:
+      - config
+    restart: on-failure
+    ports:
+      - "127.0.0.1:27117:27117"
+
+volumes:
+  config-data:
+  shard-a-data:
+  shard-b-data:

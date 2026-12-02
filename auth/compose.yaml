@@ -1,0 +1,12 @@
+name: mongo-backend-review-auth
+services:
+  auth:
+    image: mongo:8.0.38
+    ports:
+      - "127.0.0.1:27217:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: review_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_REVIEW_ADMIN_PASSWORD:?Set MONGO_REVIEW_ADMIN_PASSWORD first}
+    tmpfs:
+      - /data/db
+      - /data/configdb

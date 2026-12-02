@@ -1,0 +1,13 @@
+{
+  "name": "mongodb-backend-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MongoDB 后端开发复习笔记与可重复实验",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "rs:init": "node scripts/init-replica.mjs",
+    "lab": "node scripts/run.mjs"
+  },
+  "dependencies": { "mongodb": "6.21.0" }
+}

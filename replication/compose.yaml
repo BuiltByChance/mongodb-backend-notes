@@ -1,0 +1,27 @@
+name: mongo-review-election
+services:
+  node-a:
+    image: mongo:8.0.38
+    command: ["mongod", "--replSet", "reviewElect", "--port", "27317", "--bind_ip_all", "--oplogSize", "128", "--wiredTigerCacheSizeGB", "0.25"]
+    ports:
+      - "127.0.0.1:27317:27317"
+      - "127.0.0.1:27318:27318"
+      - "127.0.0.1:27319:27319"
+    volumes:
+      - elect-a:/data/db
+  node-b:
+    image: mongo:8.0.38
+    network_mode: "service:node-a"
+    command: ["mongod", "--replSet", "reviewElect", "--port", "27318", "--bind_ip_all", "--oplogSize", "128", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - elect-b:/data/db
+  node-c:
+    image: mongo:8.0.38
+    network_mode: "service:node-a"
+    command: ["mongod", "--replSet", "reviewElect", "--port", "27319", "--bind_ip_all", "--oplogSize", "128", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - elect-c:/data/db
+volumes:
+  elect-a:
+  elect-b:
+  elect-c:
